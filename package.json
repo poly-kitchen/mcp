@@ -1,0 +1,59 @@
+{
+  "name": "@polykitchen/mcp",
+  "version": "0.1.14",
+  "mcpName": "io.github.poly-kitchen/mcp",
+  "description": "Local MCP server for poly.kitchen — inspect, convert, repair, optimize, and preview 34+ 3D and CAD formats on your machine with zero uploads.",
+  "type": "module",
+  "bin": {
+    "polykitchen-mcp": "./bin/polykitchen-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "author": "poly.kitchen",
+  "homepage": "https://poly.kitchen/docs/agents/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/poly-kitchen/mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/poly-kitchen/mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "3d",
+    "cad",
+    "step",
+    "iges",
+    "parasolid",
+    "solidworks",
+    "sldprt",
+    "catia",
+    "catpart",
+    "ifc",
+    "stl",
+    "3mf",
+    "glb",
+    "gltf",
+    "usdz",
+    "fbx",
+    "obj",
+    "mesh-repair",
+    "decimate",
+    "mesh-to-cad",
+    "3d-printing",
+    "polykitchen"
+  ]
+}

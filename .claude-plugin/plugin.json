@@ -1,0 +1,13 @@
+{
+  "name": "polykitchen",
+  "version": "0.1.14",
+  "description": "Local 3D and CAD engine for AI agents — inspect, convert, repair, optimize, and preview 34+ formats on your machine with zero uploads.",
+  "author": {
+    "name": "poly.kitchen",
+    "url": "https://poly.kitchen"
+  },
+  "homepage": "https://poly.kitchen/docs/agents/",
+  "repository": "https://github.com/poly-kitchen/mcp",
+  "license": "MIT",
+  "keywords": ["3d", "cad", "step", "stl", "glb", "solidworks", "catia", "mesh-repair", "mcp"]
+}
