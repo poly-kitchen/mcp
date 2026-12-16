@@ -35,7 +35,13 @@ jobs:
       - name: Publish @polykitchen/mcp to npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --access public
+        run: |
+          pkg_ver=$(node -p "require('./package.json').version")
+          if npm view "@polykitchen/mcp@${pkg_ver}" version >/dev/null 2>&1; then
+            echo "@polykitchen/mcp@${pkg_ver} is already published on npm; skipping npm publish."
+          else
+            npm publish --access public
+          fi
 
       - name: Install mcp-publisher
         run: |
