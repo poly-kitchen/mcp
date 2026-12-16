@@ -5,7 +5,7 @@
   "description": "Local MCP server for poly.kitchen — inspect, convert, repair, optimize, and preview 34+ 3D and CAD formats on your machine with zero uploads.",
   "type": "module",
   "bin": {
-    "polykitchen-mcp": "./bin/polykitchen-mcp.mjs"
+    "polykitchen-mcp": "bin/polykitchen-mcp.mjs"
   },
   "files": [
     "bin/",
@@ -24,7 +24,7 @@
   "homepage": "https://poly.kitchen/docs/agents/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/poly-kitchen/mcp.git"
+    "url": "git+https://github.com/poly-kitchen/mcp.git"
   },
   "bugs": {
     "url": "https://github.com/poly-kitchen/mcp/issues"
