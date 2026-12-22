@@ -116,7 +116,7 @@ Once connected, just ask your assistant with a local file or folder path:
 ## Pricing & Free Trial
 
 - **`info`, `validate`, `ops`, and `account` are always free with no account.**
-- **`convert`, `preview`, `compare`, and `run_batch`** include a **7-day free trial** on first sign-in (Google sign-in via `login`, no credit card required). After the trial, single-file operations use the **Kitchen pass** and batch folders (`run_batch`) use the **Chef pass**. See [poly.kitchen/#pricing](https://poly.kitchen/#pricing).
+- **`convert`, `preview`, `compare`, and `run_batch`** include a **7-day free trial** on first sign-in (Google sign-in via `login`, no credit card required). After the trial, they need the **Chef pass**. See [poly.kitchen/#pricing](https://poly.kitchen/#pricing).
 - Your agent runs on your own LLM subscription — `poly.kitchen` does not charge AI credits for MCP usage.
 
 ---

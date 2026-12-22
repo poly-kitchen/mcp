@@ -48,4 +48,4 @@ Read the MCP resource `polykitchen://guide/rhai` when writing file-adaptive Rhai
 
 ## Sign-in and passes
 
-`info`, `validate`, `ops`, and `account` are free with no sign-in. `convert`, `preview`, and `compare` use the Kitchen or Chef pass — or the 7-day free trial started automatically on first sign-in (`login` / `plk login`, no card needed). `run_batch` / `plk run` uses the Chef pass or the trial. Passes: https://poly.kitchen/#pricing. Docs: https://poly.kitchen/docs/agents/
+`info`, `validate`, `ops`, and `account` are free with no sign-in. `convert`, `preview`, `compare` and `run_batch` / `plk run` use the Chef pass, or the 7-day free trial started automatically on first sign-in (`login` / `plk login`, no card needed). Chef pass: https://poly.kitchen/#pricing. Docs: https://poly.kitchen/docs/agents/
