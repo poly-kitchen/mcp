@@ -3,7 +3,7 @@
   "name": "io.github.poly-kitchen/mcp",
   "title": "poly.kitchen",
   "description": "Inspect, convert, repair, optimize, and preview 34+ 3D and CAD formats locally with zero uploads.",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "websiteUrl": "https://poly.kitchen/docs/agents/",
   "icons": [
     {
@@ -21,7 +21,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@polykitchen/mcp",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

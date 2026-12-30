@@ -16,7 +16,7 @@ poly.kitchen runs 100% locally on this machine: files are read and written on di
 - `compare`: perceptually compare a reference file against a candidate file or operations using FLIP, with worst-view heatmap PNG returned inline.
 - `validate`: verify scene graph and geometry validity.
 - `run_batch`: batch-convert files or directories (automatically skips sibling CAD companion parts next to assembly roots unless `all_files: true`).
-- `account` / `login`: check pass status or open browser Google sign-in (starts a 7-day free trial on first sign-in, no card needed).
+- `license` / `login`: check the free days left on this machine or open browser Google sign-in once you have a commercial license.
 
 Read the MCP resource `polykitchen://guide/rhai` when writing file-adaptive Rhai scripts (byte budgets, loops, per-part decisions).
 
@@ -46,6 +46,10 @@ Read the MCP resource `polykitchen://guide/rhai` when writing file-adaptive Rhai
 - **Mesh to editable CAD solid:** `mesh_to_cad` -> export `.step`, `.iges`, or `.x_t`.
 - **Realistic look:** `set_material` per material (finish or texture) -> `add_weathering` across all objects -> export `.glb`.
 
-## Sign-in and passes
+## CAD or mesh
 
-`info`, `validate`, `ops`, and `account` are free with no sign-in. `convert`, `preview`, `compare` and `run_batch` / `plk run` use the Chef pass, or the 7-day free trial started automatically on first sign-in (`login` / `plk login`, no card needed). Chef pass: https://poly.kitchen/#pricing. Docs: https://poly.kitchen/docs/agents/
+A part is CAD (exact surfaces) or a mesh (triangles only). Editing its triangles (`decimate`, `repair_mesh`, `cut`, etc.) makes it a mesh. When writing STEP, JT, IGES, or X_T for a CAD system, set `content: "cad"` (CLI: `--content cad`) so the command fails if a part ended as a mesh instead of writing triangles. Use `mesh_to_cad` to rebuild surfaces from triangles.
+
+## License
+
+`plk` is free for 30 days with no sign-in, from the first conversion. Then `convert`, `preview`, `compare`, and `run_batch` / `plk run` require a commercial license (https://poly.kitchen/#pricing); `info`, `validate`, `ops`, and `license` stay free. Once you have a license, sign in with `login` / `plk login`. Docs: https://poly.kitchen/docs/agents/

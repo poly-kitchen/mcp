@@ -1,6 +1,6 @@
 {
   "name": "@polykitchen/mcp",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "mcpName": "io.github.poly-kitchen/mcp",
   "description": "Local MCP server for poly.kitchen — inspect, convert, repair, optimize, and preview 34+ 3D and CAD formats on your machine with zero uploads.",
   "type": "module",

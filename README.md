@@ -99,12 +99,12 @@ Once connected, just ask your assistant with a local file or folder path:
 | `info` | Inspect stats, dimensions (m), materials, object tree, watertightness `checks`, `metadata`, or `select` scope | **Free, no sign-in** |
 | `validate` | Import and validate scene structure and geometry | **Free, no sign-in** |
 | `ops` | List all available operations or inspect full parameter schemas, defaults, units, ranges, and presets | **Free, no sign-in** |
-| `account` | Check signed-in account and pass / trial status | **Free, no sign-in** |
-| `login` | Open Google sign-in in your browser (starts a 7-day free trial on first sign-in, no card needed) | Browser OAuth |
-| `convert` | Convert formats and run ordered `steps`, an inline Rhai `script`, or a `.rhai` `recipe` file | Pass / 7-day trial |
-| `preview` | Render named camera angles to PNG (returned **inline** as an image to the AI, optionally saved to disk) | Pass / 7-day trial |
-| `compare` | Perceptual FLIP diff between two files or before/after operations, with inline error heatmap PNG | Pass / 7-day trial |
-| `run_batch` | Batch-convert files or folders with assembly-aware companion skipping and `dry_run` support | Chef pass / 7-day trial |
+| `license` | Check the free days left on this machine, or its commercial license | **Free, no sign-in** |
+| `login` | Open Google sign-in in your browser to use your commercial license on this machine | Browser OAuth |
+| `convert` | Convert formats and run ordered `steps`, an inline Rhai `script`, or a `.rhai` `recipe` file | 30 free days, then license |
+| `preview` | Render named camera angles to PNG (returned **inline** as an image to the AI, optionally saved to disk) | 30 free days, then license |
+| `compare` | Perceptual FLIP diff between two files or before/after operations, with inline error heatmap PNG | 30 free days, then license |
+| `run_batch` | Batch-convert files or folders with assembly-aware companion skipping and `dry_run` support | 30 free days, then license |
 
 ### Resources & Prompts
 
@@ -113,10 +113,10 @@ Once connected, just ask your assistant with a local file or folder path:
 
 ---
 
-## Pricing & Free Trial
+## Pricing & Free Days
 
-- **`info`, `validate`, `ops`, and `account` are always free with no account.**
-- **`convert`, `preview`, `compare`, and `run_batch`** include a **7-day free trial** on first sign-in (Google sign-in via `login`, no credit card required). After the trial, they need the **Chef pass**. See [poly.kitchen/#pricing](https://poly.kitchen/#pricing).
+- **`info`, `validate`, `ops`, and `license` are always free with no sign-in.**
+- **`convert`, `preview`, `compare`, and `run_batch`** are **free for 30 days with no sign-in and no card**, starting on the first conversion on each machine. After the 30 days, they require a **commercial license** (sign in via `login`). See [poly.kitchen/#pricing](https://poly.kitchen/#pricing).
 - Your agent runs on your own LLM subscription — `poly.kitchen` does not charge AI credits for MCP usage.
 
 ---
@@ -137,7 +137,7 @@ Requires Node.js >= 18 when using `npx -y @polykitchen/mcp` (or no Node.js at al
 
 - All 3D parsing, tessellation, mesh repair, decimation, rendering, and export happen **exclusively on your local machine**.
 - No 3D files, filenames, part names, or rendered previews are ever sent to poly.kitchen servers.
-- Network calls are only made to download the `plk` binary (cached locally in `~/.cache/polykitchen` or `%LOCALAPPDATA%\polykitchen\cache`) and to refresh your signed offline pass lease upon sign-in.
+- Network calls are only made to download the `plk` binary (cached locally in `~/.cache/polykitchen` or `%LOCALAPPDATA%\polykitchen\cache`) and to refresh your signed offline license lease upon sign-in.
 
 ---
 

@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Local 3D and CAD conversion, repair, optimization, and visual inspection tools from poly.kitchen.",
-    "version": "0.1.14"
+    "version": "0.1.15"
   },
   "plugins": [
     {
       "name": "polykitchen",
       "source": "./",
       "description": "Inspect, convert, repair, optimize, and preview 34+ 3D and CAD formats locally via MCP and agent skill.",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "homepage": "https://poly.kitchen/docs/agents/"
     }
   ]
