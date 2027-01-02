@@ -1,6 +1,6 @@
 ---
 name: polykitchen
-description: Convert, inspect, repair, optimize, reverse-engineer, and texture local 3D and CAD files with poly.kitchen (`plk` MCP server or CLI). Use whenever a task touches a 3D file (STEP, IGES, X_T, SLDPRT/SLDASM, CATPart/CATProduct, IPT/IAM, JT, IFC, STL, OBJ, FBX, GLB/glTF, USDZ, 3MF, PLY, E57, DWG, DXF, 3DM, SKP and more) — to inspect parts/materials/watertightness, convert formats, reconstruct STEP solids from meshes, decimate for web/AR/games, fix meshes for 3D printing, remove hidden parts, apply materials/weathering, or render previews.
+description: Convert, inspect, repair, optimize, reverse-engineer, and texture local 3D and CAD files with poly.kitchen (`plk` MCP server or CLI). Use whenever a task touches a 3D file (STEP, IGES, X_T, SLDPRT/SLDASM, CATPart/CATProduct, IPT/IAM, JT, IFC, STL, OBJ, FBX, GLB/glTF, USDZ, 3MF, PLY, E57, DWG, DXF, 3DM, SKP and more): to inspect parts/materials/watertightness, convert formats, reconstruct STEP solids from meshes, decimate for web/AR/games, fix meshes for 3D printing, remove hidden parts, apply materials/weathering, or render previews.
 ---
 
 # poly.kitchen (`plk`)
@@ -21,6 +21,8 @@ poly.kitchen runs 100% locally on this machine: files are read and written on di
 Read the MCP resource `polykitchen://guide/rhai` when writing file-adaptive Rhai scripts (byte budgets, loops, per-part decisions).
 
 ## Using the CLI directly (when MCP is not connected)
+
+When `plk` is not installed, `npx -y @polykitchen/plk` runs it, with the same arguments.
 
 - `plk info <file> [--checks] [--metadata] [--depth N] [--select '<scope>']`
 - `plk convert <in> <out> [operation flags] [--recipe steps.rhai]`

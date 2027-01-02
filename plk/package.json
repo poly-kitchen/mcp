@@ -1,0 +1,66 @@
+{
+  "name": "@polykitchen/plk",
+  "version": "0.1.15",
+  "description": "Convert, inspect, repair and optimize 3D and CAD files from the command line: STEP, IGES, SolidWorks, CATIA, Inventor, JT, IFC, STL, OBJ, FBX, GLB, USDZ, 3MF and more. Runs on your machine, no upload, no CAD software.",
+  "type": "module",
+  "bin": {
+    "plk": "bin/plk.mjs"
+  },
+  "exports": "./index.mjs",
+  "files": [
+    "bin/",
+    "index.mjs"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@polykitchen/plk-darwin-arm64": "0.1.15",
+    "@polykitchen/plk-darwin-x64": "0.1.15",
+    "@polykitchen/plk-linux-arm64": "0.1.15",
+    "@polykitchen/plk-linux-x64": "0.1.15",
+    "@polykitchen/plk-win32-x64": "0.1.15"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "poly.kitchen",
+  "homepage": "https://poly.kitchen/docs/cli/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poly-kitchen/mcp.git",
+    "directory": "plk"
+  },
+  "bugs": {
+    "url": "https://github.com/poly-kitchen/mcp/issues"
+  },
+  "keywords": [
+    "3d",
+    "cad",
+    "converter",
+    "cli",
+    "step",
+    "stp",
+    "iges",
+    "parasolid",
+    "solidworks",
+    "sldprt",
+    "catia",
+    "catpart",
+    "inventor",
+    "jt",
+    "ifc",
+    "stl",
+    "obj",
+    "fbx",
+    "3mf",
+    "glb",
+    "gltf",
+    "usdz",
+    "mesh-repair",
+    "decimate",
+    "mesh-to-cad",
+    "3d-printing"
+  ]
+}

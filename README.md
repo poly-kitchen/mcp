@@ -1,13 +1,13 @@
 # poly.kitchen MCP Server
 
-**Convert, inspect, repair, optimize, reverse-engineer, and visually preview 34+ 3D and CAD formats locally from your AI assistant — with zero file uploads.**
+**Convert, inspect, repair, optimize, reverse-engineer, and visually preview 34+ 3D and CAD formats locally from your AI assistant, with zero file uploads.**
 
 [![Install in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?style=flat-square)](https://cursor.com/en/install-mcp?name=polykitchen&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBwb2x5a2l0Y2hlbi9tY3AiXX0%3D)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=polykitchen&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40polykitchen%2Fmcp%22%5D%7D)
 [![npm](https://img.shields.io/npm/v/%40polykitchen%2Fmcp?style=flat-square)](https://www.npmjs.com/package/@polykitchen/mcp)
 [![Website](https://img.shields.io/badge/poly.kitchen-docs-ff6b35?style=flat-square)](https://poly.kitchen/docs/agents/)
 
-`poly.kitchen` runs as a local `stdio` MCP server (`plk mcp`) on macOS, Linux, and Windows. Your CAD assemblies, meshes, scans, and BIM files **never leave your machine** — no cloud upload, no CAD software license required.
+`poly.kitchen` runs as a local `stdio` MCP server (`plk mcp`) on macOS, Linux, and Windows. Your CAD assemblies, meshes, scans, and BIM files **never leave your machine**: no cloud upload, no CAD software license required.
 
 ---
 
@@ -17,7 +17,7 @@
 - **Writes 15+ formats:** `GLB`/`glTF` (with `meshopt`, quantization, WebP textures), `STEP`, `IGES`, `X_T`, `STL`, `3MF`, `OBJ`, `FBX`, `USDZ`, `PLY`, `DWG`, `DXF`, and lossless `.plk`.
 - **Full 3D processing pipeline:** CAD tessellation, **Mesh-to-CAD** exact B-Rep reconstruction (`STL`/`OBJ` -> `STEP`), mesh repair for 3D printing, hidden-part removal, material merging, error-bounded & perceptual decimation, UV unwrapping, PBR materials & weathering, texture baking, and file-adaptive **Rhai scripts**.
 - **Visual feedback loop:** `preview` renders multi-angle PNGs and returns them **inline** to your AI assistant; `compare` runs perceptual **FLIP** diffs with error heatmaps.
-- **100% local & private:** `@polykitchen/mcp` downloads and caches the native `plk` binary once on your machine and executes everything locally over `stdio`. No 3D file is ever uploaded.
+- **100% local & private:** npm installs the native `plk` binary of your system with the package, and everything runs on your machine over `stdio`. No 3D file is ever uploaded.
 
 ---
 
@@ -35,6 +35,10 @@ Or install as a **Claude Code Plugin** (bundles both the MCP server and the `pol
 /plugin marketplace add poly-kitchen/mcp
 /plugin install polykitchen@poly-kitchen
 ```
+
+### ChatGPT (desktop app)
+
+**Settings > MCP servers > Add server**, type **STDIO**, command `npx`, then two arguments, `-y` and `@polykitchen/mcp`. **Save**, then **Restart**. ChatGPT in a browser or on a phone only connects to online servers.
 
 ### Claude Desktop / Cursor / Windsurf / VS Code
 
@@ -61,6 +65,14 @@ Install the `polykitchen` skill directly:
 npx skills add poly-kitchen/mcp
 ```
 
+### Command line
+
+The same engine without MCP, for agents with a terminal, scripts and CI ([@polykitchen/plk](https://www.npmjs.com/package/@polykitchen/plk)):
+
+```bash
+npx -y @polykitchen/plk convert gearbox.step gearbox.glb
+```
+
 ### Direct native binary (no Node.js required)
 
 If you already installed `plk` via [poly.kitchen/docs/cli](https://poly.kitchen/docs/cli/) (`curl -fsSL https://poly.kitchen/install.sh | sh` or `irm https://poly.kitchen/install.ps1 | iex`), point any MCP client straight at:
@@ -82,11 +94,11 @@ If you already installed `plk` via [poly.kitchen/docs/cli](https://poly.kitchen/
 
 Once connected, just ask your assistant with a local file or folder path:
 
-- *"Inspect `gearbox.step` — how many parts, triangles, materials, and what are its dimensions?"*
+- *"Inspect `gearbox.step`: how many parts, triangles, materials, and what are its dimensions?"*
 - *"Make `pump.CATProduct` ready for the web under 5 MB: remove hidden internal parts, merge by material, decimate cleanly, export a meshopt GLB, and show me a preview."*
 - *"Convert `bracket.sldprt` to 3MF for 3D printing, repair any holes or non-manifold edges, and verify it is watertight."*
 - *"Reconstruct `scan.stl` into an editable B-Rep CAD `STEP` solid."*
-- *"Compare `v1.step` and `v2.step` — is the difference visible, and where?"*
+- *"Compare `v1.step` and `v2.step`: is the difference visible, and where?"*
 - *"Give `chair.glb` brushed steel and matte black plastic materials with light edge wear, and render a preview."*
 - *"Write a Rhai recipe to optimize every STEP file in `./catalog` into `./web` as GLB."*
 
@@ -117,7 +129,7 @@ Once connected, just ask your assistant with a local file or folder path:
 
 - **`info`, `validate`, `ops`, and `license` are always free with no sign-in.**
 - **`convert`, `preview`, `compare`, and `run_batch`** are **free for 30 days with no sign-in and no card**, starting on the first conversion on each machine. After the 30 days, they require a **commercial license** (sign in via `login`). See [poly.kitchen/#pricing](https://poly.kitchen/#pricing).
-- Your agent runs on your own LLM subscription — `poly.kitchen` does not charge AI credits for MCP usage.
+- Your agent runs on your own LLM subscription: `poly.kitchen` does not charge AI credits for MCP usage.
 
 ---
 
@@ -126,7 +138,7 @@ Once connected, just ask your assistant with a local file or folder path:
 | OS | Architecture |
 |---|---|
 | macOS | Apple Silicon (`arm64`), Intel (`x64`) |
-| Linux | `x64`, `arm64` |
+| Linux (glibc 2.30 or later) | `x64`, `arm64` |
 | Windows | `x64` |
 
 Requires Node.js >= 18 when using `npx -y @polykitchen/mcp` (or no Node.js at all when running `plk mcp` directly).
@@ -137,7 +149,7 @@ Requires Node.js >= 18 when using `npx -y @polykitchen/mcp` (or no Node.js at al
 
 - All 3D parsing, tessellation, mesh repair, decimation, rendering, and export happen **exclusively on your local machine**.
 - No 3D files, filenames, part names, or rendered previews are ever sent to poly.kitchen servers.
-- Network calls are only made to download the `plk` binary (cached locally in `~/.cache/polykitchen` or `%LOCALAPPDATA%\polykitchen\cache`) and to refresh your signed offline license lease upon sign-in.
+- `plk` only calls poly.kitchen to sign in and to renew a license.
 
 ---
 
@@ -151,4 +163,4 @@ Requires Node.js >= 18 when using `npx -y @polykitchen/mcp` (or no Node.js at al
 
 ## License
 
-The thin MCP launcher and manifests in this repository are MIT licensed. The native `plk` engine binary downloaded from `poly.kitchen` is proprietary software governed by the [poly.kitchen Terms](https://poly.kitchen/terms/).
+The launchers, the scripts, the manifests and the skill of this repository are MIT licensed. The `plk` engine they run is not open source: it is proprietary software, under the [poly.kitchen Terms](https://poly.kitchen/terms/).

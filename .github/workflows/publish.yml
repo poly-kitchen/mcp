@@ -1,54 +1,52 @@
+# Tests the packages on every system they support. A tag v<version>, or a run
+# by hand, then publishes them to npm and to the MCP registry.
+#
+# No npm token: npm trusts this workflow (RELEASING.md).
 name: publish
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
-  publish:
-    runs-on: ubuntu-latest
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm, windows-2025]
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: "22"
-          registry-url: "https://registry.npmjs.org"
+          node-version: 24
+      - run: node scripts/build.mjs
+      - run: node scripts/test.mjs
 
-      - name: Verify versions match
+  publish:
+    needs: test
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check the tag against the version
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: node scripts/build.mjs
+      - run: node scripts/publish.mjs
+      - name: Publish to the MCP registry
         run: |
-          pkg_ver=$(node -p "require('./package.json').version")
-          srv_ver=$(node -p "require('./server.json').version")
-          pkg_srv_ver=$(node -p "require('./server.json').packages[0].version")
-          test "$pkg_ver" = "$srv_ver" || { echo "package.json ($pkg_ver) != server.json ($srv_ver)"; exit 1; }
-          test "$pkg_ver" = "$pkg_srv_ver" || { echo "package.json ($pkg_ver) != server.json packages[0] ($pkg_srv_ver)"; exit 1; }
-          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            tag_ver="${GITHUB_REF_NAME#v}"
-            test "$tag_ver" = "$pkg_ver" || { echo "tag ($tag_ver) != package.json ($pkg_ver)"; exit 1; }
-          fi
-
-      - name: Publish @polykitchen/mcp to npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          pkg_ver=$(node -p "require('./package.json').version")
-          if npm view "@polykitchen/mcp@${pkg_ver}" version >/dev/null 2>&1; then
-            echo "@polykitchen/mcp@${pkg_ver} is already published on npm; skipping npm publish."
-          else
-            npm publish --access public
-          fi
-
-      - name: Install mcp-publisher
-        run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar -xz mcp-publisher
-          chmod +x mcp-publisher
-
-      - name: Publish to Official MCP Registry
-        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish

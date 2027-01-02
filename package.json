@@ -2,19 +2,20 @@
   "name": "@polykitchen/mcp",
   "version": "0.1.15",
   "mcpName": "io.github.poly-kitchen/mcp",
-  "description": "Local MCP server for poly.kitchen — inspect, convert, repair, optimize, and preview 34+ 3D and CAD formats on your machine with zero uploads.",
+  "description": "Local MCP server of poly.kitchen: inspect, convert, repair, optimize and preview 34+ 3D and CAD formats on your machine, with no upload.",
   "type": "module",
   "bin": {
     "polykitchen-mcp": "bin/polykitchen-mcp.mjs"
   },
   "files": [
     "bin/",
-    "README.md",
-    "LICENSE",
     "server.json"
   ],
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@polykitchen/plk": "0.1.15"
   },
   "publishConfig": {
     "access": "public"
