@@ -111,12 +111,12 @@ Once connected, just ask your assistant with a local file or folder path:
 | `info` | Inspect stats, dimensions (m), materials, object tree, watertightness `checks`, `metadata`, or `select` scope | **Free, no sign-in** |
 | `validate` | Import and validate scene structure and geometry | **Free, no sign-in** |
 | `ops` | List all available operations or inspect full parameter schemas, defaults, units, ranges, and presets | **Free, no sign-in** |
-| `license` | Check the free days left on this machine, or its commercial license | **Free, no sign-in** |
-| `login` | Open Google sign-in in your browser to use your commercial license on this machine | Browser OAuth |
-| `convert` | Convert formats and run ordered `steps`, an inline Rhai `script`, or a `.rhai` `recipe` file | 30 free days, then license |
-| `preview` | Render named camera angles to PNG (returned **inline** as an image to the AI, optionally saved to disk) | 30 free days, then license |
-| `compare` | Perceptual FLIP diff between two files or before/after operations, with inline error heatmap PNG | 30 free days, then license |
-| `run_batch` | Batch-convert files or folders with assembly-aware companion skipping and `dry_run` support | 30 free days, then license |
+| `license` | Check the free days left on this machine, or its Chef plan | **Free, no sign-in** |
+| `login` | Open Google sign-in in your browser to use your Chef plan on this machine | Browser OAuth |
+| `convert` | Convert formats and run ordered `steps`, an inline Rhai `script`, or a `.rhai` `recipe` file | 30 free days, then the Chef plan |
+| `preview` | Render named camera angles to PNG (returned **inline** as an image to the AI, optionally saved to disk) | 30 free days, then the Chef plan |
+| `compare` | Perceptual FLIP diff between two files or before/after operations, with inline error heatmap PNG | 30 free days, then the Chef plan |
+| `run_batch` | Batch-convert files or folders with assembly-aware companion skipping and `dry_run` support | 30 free days, then the Chef plan |
 
 ### Resources & Prompts
 
@@ -128,7 +128,7 @@ Once connected, just ask your assistant with a local file or folder path:
 ## Pricing & Free Days
 
 - **`info`, `validate`, `ops`, and `license` are always free with no sign-in.**
-- **`convert`, `preview`, `compare`, and `run_batch`** are **free for 30 days with no sign-in and no card**, starting on the first conversion on each machine. After the 30 days, they require a **commercial license** (sign in via `login`). See [poly.kitchen/#pricing](https://poly.kitchen/#pricing).
+- **`convert`, `preview`, `compare`, and `run_batch`** are **free for 30 days with no sign-in and no card**, starting on the first conversion on each machine. After the 30 days, they take the **Chef plan**, 49 € a month or 490 € a year for one user (sign in via `login`). See [poly.kitchen/#pricing](https://poly.kitchen/#pricing).
 - Your agent runs on your own LLM subscription: `poly.kitchen` does not charge AI credits for MCP usage.
 
 ---

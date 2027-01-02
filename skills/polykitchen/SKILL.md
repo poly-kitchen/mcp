@@ -16,7 +16,7 @@ poly.kitchen runs 100% locally on this machine: files are read and written on di
 - `compare`: perceptually compare a reference file against a candidate file or operations using FLIP, with worst-view heatmap PNG returned inline.
 - `validate`: verify scene graph and geometry validity.
 - `run_batch`: batch-convert files or directories (automatically skips sibling CAD companion parts next to assembly roots unless `all_files: true`).
-- `license` / `login`: check the free days left on this machine or open browser Google sign-in once you have a commercial license.
+- `license` / `login`: check the free days left on this machine or open browser Google sign-in once you have the Chef plan.
 
 Read the MCP resource `polykitchen://guide/rhai` when writing file-adaptive Rhai scripts (byte budgets, loops, per-part decisions).
 
@@ -54,4 +54,4 @@ A part is CAD (exact surfaces) or a mesh (triangles only). Editing its triangles
 
 ## License
 
-`plk` is free for 30 days with no sign-in, from the first conversion. Then `convert`, `preview`, `compare`, and `run_batch` / `plk run` require a commercial license (https://poly.kitchen/#pricing); `info`, `validate`, `ops`, and `license` stay free. Once you have a license, sign in with `login` / `plk login`. Docs: https://poly.kitchen/docs/agents/
+`plk` is free for 30 days with no sign-in, from the first conversion. Then `convert`, `preview`, `compare`, and `run_batch` / `plk run` take the Chef plan, which some messages of `plk` still call the commercial license (https://poly.kitchen/#pricing); `info`, `validate`, `ops`, and `license` stay free. Once you have the plan, sign in with `login` / `plk login`. Docs: https://poly.kitchen/docs/agents/

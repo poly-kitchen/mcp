@@ -29,7 +29,7 @@ macOS (Apple silicon and Intel), Linux with glibc 2.30 or later (x64 and arm64) 
 
 ## Price
 
-Everything is free for 30 days, with no account and no card. Then `convert`, `run`, `preview` and `compare` require a [license](https://poly.kitchen/#pricing); `info`, `validate` and `ops` stay free.
+Everything is free for 30 days, with no account and no card. Then `convert`, `run`, `preview` and `compare` take the [Chef plan](https://poly.kitchen/#pricing); `info`, `validate` and `ops` stay free.
 
 `plk` is not open source: it is proprietary software, under the [poly.kitchen Terms](https://poly.kitchen/terms/).
 
